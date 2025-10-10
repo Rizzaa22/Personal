@@ -1,0 +1,254 @@
+/* Import Font */
+@import url('https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Fredoka+One&display=swap');
+
+/* General Styling */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px 0;
+    box-sizing: border-box;
+    background-color: #FF8FAB;
+    font-family: 'Patrick Hand', cursive;
+    color: #5d54a4;
+    overflow-x: hidden;
+}
+
+/* Slider Container */
+.slider-container {
+    position: relative;
+    width: 90%;
+    max-width: 900px;
+    margin: auto;
+    background: #FFC2D1;
+    padding: 40px 60px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden; /* Penting untuk amplop */
+}
+
+/* Initial Interactive Cover */
+.initial-cover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #FFC2D1; /* Background sama dengan slider-container */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    z-index: 1000; /* Pastikan di atas semua elemen lain */
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.initial-cover.fade-out {
+    opacity: 0;
+    transform: scale(0.9);
+    pointer-events: none; /* Nonaktifkan interaksi setelah fade out */
+}
+
+.initial-cover .closed-envelope-img {
+    width: 250px; /* Ukuran amplop */
+    height: auto;
+    margin-bottom: 20px;
+    animation: pulse 2s infinite ease-in-out; /* Animasi berdenyut */
+}
+
+.initial-cover p {
+    font-size: 1.8rem;
+    color: #a445a4;
+    margin: 0;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* Slides */
+.slide { 
+    display: none; 
+    text-align: center; 
+    animation: fadeIn 0.8s ease-in-out; 
+    width: 100%; 
+}
+.slide.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+
+/* Typography */
+h1 { font-size: 3.5rem; color: #a445a4; margin-bottom: 10px; }
+h2 { font-size: 2.5rem; color: #a445a4; }
+p { font-size: 1.5rem; line-height: 1.6; }
+
+/* Slide 1: Envelope Icon (Di dalam slide konten pertama) */
+.envelope-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite ease-in-out;
+    display: inline-block;
+}
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Slide 1: Buttons */
+.buttons { 
+    margin-top: 30px;
+    position: relative; 
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.btn-yes, .btn-no { font-family: 'Patrick Hand', cursive; font-size: 1.2rem; padding: 12px 30px; border: none; border-radius: 25px; cursor: pointer; margin: 0; transition: all 0.3s ease; }
+.btn-yes { background-color: #c8f7e8; color: #3aa67f; z-index: 2; }
+.btn-yes:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(58, 166, 127, 0.3); }
+
+.btn-no { 
+    background-color: #fce1e4; 
+    color: #d96d7f;
+    transition: top 0.2s ease-out, left 0.2s ease-out;
+}
+
+/* Slide 2: Message Layout */
+.message-layout { display: flex; align-items: center; gap: 30px; text-align: left; }
+
+.photo-placeholder {
+    position: relative;
+    flex-shrink: 0;
+    width: 200px;
+    height: 250px;
+    background-color: #ff8a8a;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.photo-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hearts {
+    position: absolute;
+    bottom: 10px;
+    left: 15px;
+    font-size: 1.5rem;
+    z-index: 2;
+    text-shadow: 0 0 5px rgba(0,0,0,0.5); 
+}
+
+.message-text p { font-size: 1.4rem; }
+
+/* Slide 3: Song Layout (Bisa Scroll) */
+.song-layout {
+    text-align: center;
+    max-height: 450px;
+    overflow-y: auto; 
+    padding-right: 15px;
+}
+.iris-song-link {
+    display: block;
+    max-width: 350px;
+    margin: 0 auto 20px auto;
+    cursor: pointer;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease-in-out;
+}
+.iris-song-link:hover {
+    transform: translateY(-5px);
+}
+.iris-song-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.song-layout ul { list-style-type: '• '; text-align: left; display: inline-block; font-size: 1.3rem; margin-top: 20px; }
+.song-layout li { margin-bottom: 10px; padding-left: 10px; }
+.closing-line { margin-top: 25px; font-weight: bold; }
+
+/* Gaya untuk Slide Baru (4 & 5) */
+.gradient-bg { background: none; }
+.page-layout { display: flex; gap: 40px; align-items: center; width: 100%; }
+.title-section { flex: 0 0 250px; text-align: left; }
+.fancy-title { font-family: 'Fredoka One', cursive; font-size: 4.5rem; color: #89c2d9; text-shadow: -2px -2px 0 #2a6f97, 2px -2px 0 #2a6f97, -2px 2px 0 #2a6f97, 2px 2px 0 #2a6f97; margin: 0; line-height: 1; }
+.tape-subtitle { background-color: rgba(255, 255, 255, 0.6); padding: 8px 12px; border-radius: 5px; display: inline-block; font-size: 1rem; margin-top: 20px; transform: rotate(-3deg); color: #463f7c; }
+.decorations { font-size: 2rem; margin-top: 20px; text-align: center; }
+
+/* Gallery Content */
+.gallery-content { flex: 1; position: relative; height: 400px; }
+.polaroid { position: absolute; background: #fff; padding: 10px 10px 20px 10px; border: 1px solid #ddd; box-shadow: 3px 3px 10px rgba(0,0,0,0.2); transition: transform 0.3s ease; width: 150px; }
+.polaroid:hover { transform: scale(1.1) rotate(0deg) !important; z-index: 10; }
+.polaroid img { width: 100%; height: auto; display: block; }
+
+/* Letter Content */
+.letter-content { flex: 1; background-color: #fffaf0; border: 15px solid #003049; padding: 30px; border-radius: 5px; box-shadow: 0 0 20px rgba(0,0,0,0.1); text-align: left; color: #333; }
+.letter-content h3 { font-size: 1.8rem; margin-top: 0; }
+.letter-content p { font-size: 1.2rem; line-height: 1.7; }
+
+/* Navigation Buttons (Next/Back) */
+.prev, .next { cursor: pointer; position: absolute; bottom: 20px; padding: 8px 20px; background-color: rgba(0, 0, 0, 0.2); color: white; font-family: 'Fredoka One', cursive; font-size: 1rem; text-transform: uppercase; border-radius: 8px; transition: all 0.3s ease; user-select: none; z-index: 100; }
+.prev { left: 30px; }
+.next { right: 30px; }
+.prev:hover, .next:hover { background-color: rgba(0, 0, 0, 0.5); }
+.hidden { visibility: hidden; opacity: 0; }
+
+/* Dots */
+.dots-container { text-align: center; position: absolute; bottom: 25px; left: 50%; transform: translateX(-50%); }
+.dot { cursor: pointer; height: 15px; width: 15px; margin: 0 5px; background-color: #ddd; border-radius: 50%; display: inline-block; transition: background-color 0.3s ease; }
+.dot.active, .dot:hover { background-color: #a445a4; }
+
+/* ================================== */
+/* ==      RESPONSIVE DESIGN       == */
+/* ================================== */
+@media (max-width: 992px) {
+    .slider-container { padding: 30px 40px; min-height: auto; }
+    h1 { font-size: 3rem; }
+    .fancy-title { font-size: 3.5rem; }
+    p { font-size: 1.3rem; }
+    .message-layout, .page-layout { flex-direction: column; gap: 20px; }
+    .photo-placeholder { width: 150px; height: 180px; align-self: center; }
+    .hearts { left: 10px; bottom: 8px; font-size: 1.2rem; }
+    .title-section { text-align: center; margin-bottom: 20px; }
+    .envelope-icon { font-size: 4rem; margin-bottom: 15px; }
+    .iris-song-link { max-width: 280px; }
+    .initial-cover .closed-envelope-img { width: 200px; } /* Sesuaikan ukuran amplop di cover */
+    .initial-cover p { font-size: 1.5rem; }
+}
+@media (max-width: 768px) {
+    body { padding: 10px 0; }
+    .slider-container { padding: 20px; width: 90%; }
+    h1 { font-size: 2.2rem; }
+    h2 { font-size: 1.8rem; }
+    p { font-size: 1.1rem; }
+    .fancy-title { font-size: 2.8rem; }
+    .letter-content p { font-size: 1rem; }
+    .gallery-content { position: static; height: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; }
+    .polaroid { position: static; transform: rotate(0) !important; width: 40%; }
+    .prev, .next { padding: 6px 14px; font-size: 0.9rem; }
+    .prev { left: 15px; }
+    .next { right: 15px; }
+    .dots-container { bottom: 22px; }
+    .envelope-icon { font-size: 3rem; margin-bottom: 10px; }
+    .iris-song-link { max-width: 220px; }
+    .initial-cover .closed-envelope-img { width: 150px; margin-bottom: 15px; }
+    .initial-cover p { font-size: 1.2rem; }
+}
